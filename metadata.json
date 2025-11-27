@@ -1,0 +1,7 @@
+{
+  "name": "Balance the Numbers!",
+  "description": "An interactive math simulation for K–3 students with levels, audio feedback, and a voice assistant. Drag and drop numbers, fruits, and expression blocks onto a balance scale to learn about equality and addition. Features a teacher mode for activity tracking.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
