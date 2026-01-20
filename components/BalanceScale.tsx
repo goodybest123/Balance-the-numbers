@@ -1,6 +1,10 @@
+
 import React, { useState } from 'react';
 import type { PlateSide, DraggableItem } from '../types';
 import Apple from './assets/Apple';
+import Car from './assets/Car';
+import Pizza from './assets/Pizza';
+import Cupcake from './assets/Cupcake';
 
 interface PlateItemProps {
     item: DraggableItem;
@@ -9,17 +13,30 @@ interface PlateItemProps {
     onDragStart: (e: React.DragEvent, item: DraggableItem, side: PlateSide) => void;
 }
 
-const PlateItem: React.FC<PlateItemProps> = ({ item, side, onRemoveItem, onDragStart }) => (
-    <button
-        onClick={() => onRemoveItem(item.id, side)}
-        draggable
-        onDragStart={(e) => onDragStart(e, item, side)}
-        title={`Click to remove. Value: ${item.value}`}
-        className="w-8 h-8 md:w-10 md:h-10 bg-white rounded-lg flex items-center justify-center text-sm md:text-base font-bold text-gray-800 shadow-sm border border-gray-200 p-1 cursor-grab active:cursor-grabbing transition-transform hover:scale-110 hover:shadow-md hover:z-10"
-    >
-        {item.type === 'fruit' ? <Apple className="w-full h-full" /> : item.label}
-    </button>
-);
+const PlateItem: React.FC<PlateItemProps> = ({ item, side, onRemoveItem, onDragStart }) => {
+    
+    const renderContent = () => {
+        switch (item.type) {
+            case 'fruit': return <Apple className="w-full h-full" />;
+            case 'car': return <Car className="w-full h-full" />;
+            case 'pizza': return <Pizza className="w-full h-full" />;
+            case 'cupcake': return <Cupcake className="w-full h-full" />;
+            default: return item.label;
+        }
+    };
+
+    return (
+        <button
+            onClick={() => onRemoveItem(item.id, side)}
+            draggable
+            onDragStart={(e) => onDragStart(e, item, side)}
+            title={`Click to remove. Value: ${item.value}`}
+            className="w-8 h-8 md:w-10 md:h-10 bg-white rounded-lg flex items-center justify-center text-sm md:text-base font-bold text-gray-800 shadow-sm border border-gray-200 p-1 cursor-grab active:cursor-grabbing transition-transform hover:scale-110 hover:shadow-md hover:z-10"
+        >
+            {renderContent()}
+        </button>
+    );
+};
 
 
 interface PlateProps {

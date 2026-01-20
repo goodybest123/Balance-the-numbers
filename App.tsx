@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect, useCallback } from 'react';
 import BalanceScale from './components/BalanceScale';
 import ItemPalette from './components/ItemPalette';
@@ -35,16 +36,24 @@ const generateExpressions = (count: number): DraggableItem[] => {
 // --- CONFIGURATION ---
 const getLevelPalettes = (levelIndex: number) => {
   switch (levelIndex) {
-    case 0: // Level 1
+    case 0: // Level 1 (Formerly Level 3: Objects)
+      return [
+        { title: "Treats", items: [
+            ...Array.from({ length: 5 }, (_, i) => ({ id: `cc-${i}`, value: 1, label: 'Cupcake', type: 'cupcake' as const })),
+            ...Array.from({ length: 5 }, (_, i) => ({ id: `pz-${i}`, value: 2, label: 'Pizza', type: 'pizza' as const }))
+        ]},
+        { title: "Toys", items: Array.from({ length: 5 }, (_, i) => ({ id: `car-${i}`, value: 3, label: 'Car', type: 'car' as const })) }
+      ];
+    case 1: // Level 2 (Formerly Level 1: Numbers 1-5)
       return [
         { title: "Numbers", items: Array.from({ length: 5 }, (_, i) => ({ id: `n1-${i+1}`, value: i + 1, label: `${i + 1}`, type: 'number' as const })) }
       ];
-    case 1: // Level 2
+    case 2: // Level 3 (Formerly Level 2: Numbers 1-10 + Fruit)
       return [
         { title: "Numbers", items: Array.from({ length: 10 }, (_, i) => ({ id: `n2-${i+1}`, value: i + 1, label: `${i + 1}`, type: 'number' as const })) },
         { title: "Fruits", items: Array.from({ length: 5 }, (_, i) => ({ id: `f2-${i+1}`, value: 1, label: `Apple`, type: 'fruit' as const })) }
       ];
-    case 2: // Level 3
+    case 3: // Level 4 (Expressions)
       return [
         { title: "Expressions", items: generateExpressions(8) },
         { title: "Numbers", items: Array.from({ length: 10 }, (_, i) => ({ id: `n3-${i+1}`, value: i + 1, label: `${i + 1}`, type: 'number' as const })) }
@@ -55,9 +64,10 @@ const getLevelPalettes = (levelIndex: number) => {
 };
 
 const LEVELS = [
-  { name: "Level 1", instruction: "Let's learn to balance! Drag numbers onto the blue and red plates. Try to make both sides equal." },
-  { name: "Level 2", instruction: "Great work! Now let's try bigger numbers and add some fruit. Each apple is worth 1." },
-  { name: "Level 3", instruction: "You're a pro! Can you figure out the value of these blocks and balance the scale?" }
+  { name: "Level 1", instruction: "Party time! Let's learn to balance using toys and treats. Can you figure out how many cupcakes equal one car?" },
+  { name: "Level 2", instruction: "Great job! Now let's try using numbers. Drag them to the plates to make both sides equal." },
+  { name: "Level 3", instruction: "You're doing great! Let's try bigger numbers and add some apples. Each apple is worth 1." },
+  { name: "Level 4", instruction: "You're a pro! Can you figure out the value of these blocks and balance the scale?" }
 ];
 
 // --- HELPER COMPONENTS ---

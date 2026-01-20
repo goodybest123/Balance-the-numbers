@@ -2,6 +2,9 @@
 import React from 'react';
 import type { DraggableItem as DraggableItemType } from '../types';
 import Apple from './assets/Apple';
+import Car from './assets/Car';
+import Pizza from './assets/Pizza';
+import Cupcake from './assets/Cupcake';
 
 interface DraggableItemProps {
   item: DraggableItemType;
@@ -13,7 +16,9 @@ const colors = [
 ];
 
 const DraggableItem: React.FC<DraggableItemProps> = ({ item }) => {
-  const color = item.type === 'fruit' 
+  const isObject = ['fruit', 'car', 'pizza', 'cupcake'].includes(item.type);
+  
+  const color = isObject
     ? 'bg-transparent' 
     : item.type === 'expression'
     ? 'bg-purple-400'
@@ -25,21 +30,28 @@ const DraggableItem: React.FC<DraggableItemProps> = ({ item }) => {
     e.dataTransfer.setData('application/json', data);
   };
 
-  const content = item.type === 'fruit' 
-    ? <Apple className="w-full h-full p-1" /> 
-    : item.label;
+  const renderContent = () => {
+    switch (item.type) {
+      case 'fruit': return <Apple className="w-full h-full p-1 drop-shadow-sm" />;
+      case 'car': return <Car className="w-full h-full p-0.5 drop-shadow-sm" />;
+      case 'pizza': return <Pizza className="w-full h-full p-1 drop-shadow-sm" />;
+      case 'cupcake': return <Cupcake className="w-full h-full p-1 drop-shadow-sm" />;
+      default: return item.label;
+    }
+  };
 
   const baseClasses = "w-16 h-16 md:w-20 md:h-20 flex items-center justify-center m-2 rounded-lg shadow-lg cursor-grab active:cursor-grabbing transition-transform hover:scale-110";
   const textClasses = "text-white font-bold text-2xl md:text-3xl";
+  const objectClasses = "hover:-translate-y-1";
 
   return (
     <div
       draggable
       onDragStart={handleDragStart}
-      className={`${baseClasses} ${color} ${item.type !== 'fruit' ? textClasses : ''}`}
+      className={`${baseClasses} ${color} ${isObject ? objectClasses : textClasses}`}
       aria-label={`Draggable item: ${item.label} with value ${item.value}`}
     >
-      {content}
+      {renderContent()}
     </div>
   );
 };
